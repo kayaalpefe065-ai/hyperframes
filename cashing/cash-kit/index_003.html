@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script src="lib/gsap-3.14.2.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./lib/three/build/three.module.js", "three/addons/": "./lib/three/examples/jsm/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; font-weight: 900; src: url("fonts/montserrat-latin-900-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Montserrat"; font-weight: 800; src: url("fonts/montserrat-latin-800-normal.woff2") format("woff2"); }
+      html, body { margin: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      canvas { width: 1080px; height: 1920px; display: block; }
+      .ov { position: absolute; left: 50%; font-family: Montserrat, sans-serif; color: #fff; pointer-events: none; }
+      #cap { top: 1225px; transform: translate(-50%, -50%); width: 980px; text-align: center; font-weight: 900; font-size: 92px; line-height: 1.08;
+        -webkit-text-stroke: 14px #000; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,0.55); opacity: 0; }
+      #cap span.on { color: #ffd84d; }
+      #badge { top: 150px; transform: translateX(-50%); display: flex; align-items: center; gap: 22px; padding: 18px 38px 18px 20px;
+        background: rgba(10,12,20,0.78); border-radius: 60px; white-space: nowrap; opacity: 0; box-shadow: 0 10px 40px rgba(0,0,0,0.45); }
+      #badge b { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: #ffd84d; color: #111; font-weight: 900; font-size: 56px; }
+      #badge span { font-weight: 900; font-size: 50px; }
+      #badge.big { top: 220px; }
+      #badge.big b { width: 120px; height: 120px; font-size: 84px; }
+      #badge.big span { font-size: 72px; }
+      #end { top: 300px; transform: translateX(-50%); text-align: center; opacity: 0; }
+      #end .t { font-weight: 900; font-size: 150px; letter-spacing: 4px; color: #ffd84d; -webkit-text-stroke: 12px #000; paint-order: stroke fill; }
+      #end .s { margin-top: 10px; font-weight: 800; font-size: 50px; -webkit-text-stroke: 8px #000; paint-order: stroke fill; }
+      #end .f { display: inline-block; margin-top: 34px; padding: 22px 64px; border-radius: 60px; background: #ff3d6e; font-weight: 900; font-size: 56px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.6" data-width="1080" data-height="1920">
+      <canvas id="gl" width="1080" height="1920"></canvas>
+      <div id="badge" class="ov"></div>
+      <div id="end" class="ov"><div class="t">CASHING</div><div class="s">Jeden Tag Neues über dein Gehirn</div><div class="f">+ Folgen</div></div>
+      <div id="cap" class="ov"></div>
+    </div>
+    <script type="module">
+      await document.fonts.load('900 84px "Montserrat"');
+      await document.fonts.load('800 20px "Montserrat"');
+      const { renderAt, ready } = await import("./js/scene_handy_gewohnheit.js");
+      await ready;
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 59.6 });
+      tl.eventCallback("onUpdate", () => renderAt(tl.time()));
+      window.__timelines = { main: tl };
+      window.addEventListener("hf-seek", (e) => e?.detail && renderAt(e.detail.time));
+      renderAt(0);
+      window.__renderAt = renderAt;
+    </script>
+  </body>
+</html>
