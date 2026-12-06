@@ -111,7 +111,7 @@ function dentBed(bed) {
   bed.updateMatrixWorld(true);
   bed.traverse((o) => {
     if (!o.isMesh) return;
-    const n = (o.material.name || "").replace(/\.\d+$/, "");
+    const n = (o.material.name || o.name || "").replace(/\.\d+$/, "");
     if (n !== "Duvet" && n !== "Sheet") return;
     const g = o.geometry.clone();
     const p = g.attributes.position;
