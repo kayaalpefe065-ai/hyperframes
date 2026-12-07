@@ -1288,7 +1288,7 @@ function overlays(t) {
       bd.style.opacity = Math.min(p * 1.5, q, 1);
       bd.style.transform = `translateX(-50%) scale(${0.8 + 0.2 * ease(p)})`;
       bd.innerHTML = `<b>${b[2]}</b><span>${b[3]}</span>`;
-      bd.className = b[4] ? "big" : "";
+      bd.classList.toggle("big", !!b[4]);
     }
   }
   const en = $("end");
